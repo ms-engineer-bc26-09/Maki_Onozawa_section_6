@@ -1,0 +1,17 @@
+
+services:
+  db:
+    image: postgres:17
+    container_name: section6-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB}
+      POSTGRES_USER: ${POSTGRES_USER}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+    ports:
+      - "5433:5432"
+    volumes:
+      - section6-postgres-data:/var/lib/postgresql/data
+
+volumes:
+  section6-postgres-data:

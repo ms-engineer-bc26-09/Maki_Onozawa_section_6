@@ -1,9 +1,75 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import emailjs from "@emailjs/browser";
 
+type Work = {
+  id: number;
+  title: string;
+  description: string | null;
+  image_content_type: string | null;
+  has_image: boolean;
+};
+
 export default function Home() {
+
+  const [profile, setProfile] = useState<{
+    name: string;
+    title: string;
+    bio: string;
+    email: string;
+  } | null>(null);
+
+
+const [works, setWorks] = useState<Work[]>([]);
+
+
+  useEffect(() => {
+    const fetchProfile = async () => {
+      try {
+        const response = await fetch(
+          "http://127.0.0.1:8001/profile"
+        );
+
+        if (!response.ok) {
+          throw new Error("プロフィールの取得に失敗しました");
+        }
+
+        const data = await response.json();
+        setProfile(data);
+      } catch (error) {
+        console.error("Profile API Error:", error);
+      }
+    };
+
+    fetchProfile();
+  }, []);
+
+
+useEffect(() => {
+  const fetchWorks = async () => {
+    try {
+      const response = await fetch(
+        "http://127.0.0.1:8001/works"
+      );
+
+      if (!response.ok) {
+        throw new Error("作品一覧の取得に失敗しました");
+      }
+
+      const data: Work[] = await response.json();
+      setWorks(data);
+
+    } catch (error) {
+      console.error("Works API Error:", error);
+    }
+  };
+
+  fetchWorks();
+}, []);
+
+
+
    const [isContactOpen, setIsContactOpen] = useState(false);
    const [isSent, setIsSent] = useState(false);
    const [isSending, setIsSending] = useState(false);
@@ -38,13 +104,20 @@ export default function Home() {
         <div className="grid md:grid-cols-5 gap-2 overflow-hidden rounded-3xl">
 
           <div
-            className="md:col-span-3 min-h-[570px] bg-cover bg-center relative flex items-end"
-           style={{
-  backgroundImage: 'url("/hero-beach.png")',
-}}
-          >
+  className="md:col-span-3 min-h-[570px] bg-cover bg-center relative flex items-end"
+>
+  
+<div
+  className="absolute inset-0 bg-cover bg-center"
+  style={{
+    backgroundImage: 'url("/my-photo.png")',
+    filter: "brightness(1.30) saturate(1.25) contrast(1.08) sepia(0.03)"
+  }}
+/>
+
+          
             <div className="absolute inset-0 bg-gradient-to-t from-[#253f40]/60 to-transparent" />
-            <div className="relative p-10 md:p-14 text-white">
+            <div className="absolute inset-y-0 right-0 flex w-[90%] flex-col justify-center items-end pr-6 text-right text-white">
               <p className="tracking-[0.35em] text-xs mb-5">
                 WELCOME TO MY WORLD
               </p>
@@ -67,8 +140,11 @@ export default function Home() {
             <div
               className="min-h-[280px] bg-cover bg-center"
               style={{
-                backgroundImage: 'url("/portfolio-top.png")'
-              }}
+                backgroundImage: 'url("/portfolio-top.png")',
+                backgroundSize: "cover",
+                backgroundPosition: "center",
+                
+}}
             />
             <div
               className="min-h-[280px] bg-cover bg-center relative flex items-center justify-center"
@@ -96,28 +172,28 @@ export default function Home() {
       {/* About */}
       <section id="about" className="py-24 px-6">
         <div className="max-w-4xl mx-auto">
-          <p className="text-center text-xs tracking-[0.4em] text-[#bd8d83]">
+          <p className="text-center text-xs tracking-[0.4em] text-[#D99A8B]">
             ABOUT ME
           </p>
-          <h2 className="text-center text-4xl font-serif mt-3 mb-16">
-            Profile
-          </h2>
+          <h2 className="text-center text-4xl font-serif mt-3 mb-16 text-[#285B63]">
+  Profile
+</h2>
           <div className="flex flex-col md:flex-row items-center gap-12">
-            <div
-              className="w-52 h-52 shrink-0 rounded-full bg-cover bg-center border-8 border-white shadow-lg"
-             style={{
-  backgroundImage: 'url("/portfolio-top.png")'
-}}
-            />
+            <div className="w-52 h-52 shrink-0 rounded-full bg-cover bg-center border-8 border-white shadow-lg"
+  style={{
+    backgroundImage: 'url("/profile-photo.png")',
+    
+  }}
+/>
+<h3 className="font-serif text-2xl mb-5 text-[#285B63]">
+  {profile ? `Hello, I'm ${profile.title}.` : "Hello, I'm a Web Developer."}
+</h3>
+          
             <div>
-              <h3 className="font-serif text-2xl mb-5">
-                Hello, I'm a Web Developer.
-              </h3>
+              
               <p className="text-sm leading-8 text-[#718487]">
-                はじめまして。私のポートフォリオをご覧いただきありがとうございます。
-                現在、Web開発について学びながら、使いやすく美しいWebサイトづくりを目指しています。
-                一つひとつの経験を大切にしながら、成長を続けていきたいと思っています。
-              </p>
+  {profile?.bio ?? "はじめまして。私のポートフォリオをご覧いただきありがとうございます。"}
+</p>
             </div>
           </div>
         </div>
@@ -142,44 +218,57 @@ export default function Home() {
           <div className="grid md:grid-cols-2 gap-8">
 
             {/* Portfolio Website */}
-            <div className="bg-white rounded-3xl p-7 shadow-sm hover:-translate-y-2 transition">
-              <div
-                className="h-56 rounded-2xl bg-cover bg-center"
-                style={{
-                  backgroundImage: 'url("/works-shell-beach.png")'
-                }}
-              />
+            
+<div className="grid md:grid-cols-2 gap-8">
+  {works.length > 0 ? (
+    works.map((work, index) => (
+      <div
+        key={work.id}
+        className="bg-white rounded-3xl p-7 shadow-sm hover:shadow-lg transition"
+      >
+        
+<div className="h-56 rounded-2xl overflow-hidden bg-cover bg-center">
+  {work.has_image ? (
+    <img
+      src={`http://127.0.0.1:8001/works/${work.id}/image`}
+      alt={work.title}
+      className="w-full h-full object-cover"
+    />
+  ) : (
+    <img
+      src={
+        index === 0
+          ? "/works-shell-beach.png"
+          : "/my-projects-beach.png"
+      }
+      alt={work.title}
+      className="w-full h-full object-cover"
+    />
+  )}
+</div>
 
-              <h3 className="font-serif text-xl text-center mt-6">
-                Portfolio Website
-              </h3>
+    
 
-              <p className="text-center text-sm mt-3 text-[#718487]">
-                自己紹介・制作実績を紹介するWebサイト
-              </p>
-            </div>
+        <h3 className="font-serif text-xl text-center mt-6">
+          {work.title}
+        </h3>
 
-            {/* My Projects */}
-            <div className="bg-white rounded-3xl p-7 shadow-sm hover:-translate-y-2 transition">
-              <div
-                className="h-56 rounded-2xl bg-cover bg-center"
-                style={{
-                  backgroundImage: 'url("/my-projects-beach.png")'
-                    
-                }}
-              />
+        <p className="text-center text-sm mt-3 text-[#718487]">
+          {work.description || "説明はありません"}
+        </p>
+      </div>
+    ))
+  ) : (
+    <p className="text-center text-[#718487] col-span-2">
+      現在、掲載中の作品はありません。
+    </p>
+  )}
+</div>
 
-              <h3 className="font-serif text-xl text-center mt-6">
-                My Projects
-              </h3>
-
-              <p className="text-center text-sm mt-3 text-[#718487]">
-                今後の制作物を掲載する予定です
-              </p>
             </div>
 
           </div>
-        </div>
+        
       </section>
 
 
