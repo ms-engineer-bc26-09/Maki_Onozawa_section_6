@@ -2,10 +2,45 @@ from database import engine, Base, SessionLocal
 from models import Profile, Work, Skill, ContactMessage
 from fastapi import FastAPI, HTTPException, UploadFile, File, Form
 from fastapi.middleware.cors import CORSMiddleware
+from fastapi.responses import Response
 from sqlalchemy import text
 from pydantic import BaseModel
+from pathlib import Path
+import firebase_admin
+from firebase_admin import credentials, auth
+from fastapi import Depends
+from fastapi.security import HTTPBearer, HTTPAuthorizationCredentials
+
+# Firebase Admin SDK 初期化
+FIREBASE_CREDENTIAL_PATH = (
+    Path(__file__).parent / "firebase-service-account.json"
+)
+
+if not firebase_admin._apps:
+    cred = credentials.Certificate(
+        str(FIREBASE_CREDENTIAL_PATH)
+    )
+    firebase_admin.initialize_app(cred)
+
+# Firebase認証
+security = HTTPBearer()
+
+def verify_firebase_token(
+    credentials: HTTPAuthorizationCredentials = Depends(security)
+):
+    try:
+        decoded_token = auth.verify_id_token(
+            credentials.credentials
+        )
+        return decoded_token
+
+    except Exception:
+        raise HTTPException(
+            status_code=401,
+            detail="認証に失敗しました"
+        )
 Base.metadata.create_all(bind=engine)
-from fastapi.responses import Response
+
 app = FastAPI(
     title="My Portfolio API",
     description="Portfolio application API",
@@ -74,7 +109,11 @@ def get_skills():
 
 # スキル登録
 @app.post("/skills")
-def create_skill(name: str, category: str):
+def create_skill(
+    name: str,
+    category: str,
+    user: dict = Depends(verify_firebase_token)
+):
     db = SessionLocal()
     try:
         new_skill = Skill(
@@ -289,4 +328,15 @@ async def update_work_image(
 
     finally:
         db.close()
+
+# Firebase認証確認API
+@app.get("/auth/me")
+def get_current_user(
+    user: dict = Depends(verify_firebase_token)
+):
+    return {
+        "message": "認証に成功しました",
+        "uid": user["uid"],
+        "email": user.get("email")
+    }
 

@@ -10,3 +10,4 @@ __pycache__/
 /backend/venv/
 /backend/.venv/
 .pytest_cache/
+/backend/firebase-service-account.json
