@@ -24,6 +24,7 @@ export default function Home() {
 
 
 const [works, setWorks] = useState<Work[]>([]);
+const [isProfileFlipped, setIsProfileFlipped] = useState(false);
 const [skills, setSkills] = useState<{ id: number; name: string; category: string | null }[]>([]);
 
 
@@ -195,50 +196,102 @@ useEffect(() => {
             Profile
           </h2>
 
-          <div className="relative isolate overflow-hidden rounded-[2rem] border border-[#c9e0dc] bg-gradient-to-br from-white via-[#f5fbfa] to-[#e8f4f1] p-6 shadow-[0_20px_50px_rgba(40,91,99,0.08)] md:p-12">
-            <svg
-              aria-hidden="true"
-              viewBox="0 0 1440 160"
-              preserveAspectRatio="none"
-              className="pointer-events-none absolute inset-x-0 bottom-0 h-24 w-full opacity-25 md:h-32"
-            >
-              <path fill="#b9ded8" d="M0 78C180 40 300 112 490 86S790 28 980 75s300 54 460 6v79H0z" />
-              <path fill="#8fc6be" d="M0 108c170-36 310 20 500 4s290-47 470-8 310 56 470 12v50H0z" />
-            </svg>
+          <div className="[perspective:1400px]">
+            <div className={`relative rounded-[2rem] transition-transform duration-700 [transform-style:preserve-3d] motion-reduce:transition-none md:min-h-[400px] ${isProfileFlipped ? "[transform:rotateY(180deg)]" : ""}`}>
+              <button
+                type="button"
+                onClick={() => setIsProfileFlipped(true)}
+                aria-label="カードをめくってWorksを見る"
+                aria-pressed={isProfileFlipped}
+                aria-hidden={isProfileFlipped}
+                tabIndex={isProfileFlipped ? -1 : 0}
+                className="relative block w-full min-h-[520px] overflow-hidden rounded-[2rem] border border-[#c9e0dc] bg-gradient-to-br from-white via-[#f5fbfa] to-[#e8f4f1] p-6 text-left shadow-[0_20px_50px_rgba(40,91,99,0.08)] [backface-visibility:hidden] md:min-h-[400px] md:p-12"
+              >
+                <svg
+                  aria-hidden="true"
+                  viewBox="0 0 1440 160"
+                  preserveAspectRatio="none"
+                  className="pointer-events-none absolute inset-x-0 bottom-0 h-24 w-full opacity-25 md:h-32"
+                >
+                  <path fill="#b9ded8" d="M0 78C180 40 300 112 490 86S790 28 980 75s300 54 460 6v79H0z" />
+                  <path fill="#8fc6be" d="M0 108c170-36 310 20 500 4s290-47 470-8 310 56 470 12v50H0z" />
+                </svg>
 
-            <div className="relative z-10 grid items-center gap-9 md:grid-cols-[240px_minmax(0,1fr)] md:gap-14">
-              <div
-                className="mx-auto h-52 w-52 shrink-0 rounded-full border-[8px] border-white bg-cover bg-center shadow-xl ring-1 ring-[#eadfd5]"
-                style={{
-                  backgroundImage: profile?.has_image
-                    ? 'url("' + API_BASE_URL + '/profile/image")'
-                    : 'url("/profile-photo.png")',
-                }}
-              />
+                <div className="relative z-10 grid h-full items-center gap-9 md:grid-cols-[240px_minmax(0,1fr)] md:gap-14">
+                  <div
+                    className="mx-auto h-52 w-52 shrink-0 rounded-full border-[8px] border-white bg-cover bg-center shadow-xl ring-1 ring-[#eadfd5]"
+                    style={{
+                      backgroundImage: profile?.has_image
+                        ? 'url("' + API_BASE_URL + '/profile/image")'
+                        : 'url("/profile-photo.png")',
+                    }}
+                  />
 
-              <div className="text-center md:text-left">
-                <div className="inline-flex items-center gap-2 rounded-full bg-[#e4f1ef] px-4 py-2 text-xs font-medium tracking-[0.16em] text-[#3f7775]">
-                  <span aria-hidden="true" className="h-2 w-2 rounded-full bg-[#5b9d97]" />
-                  <span>{profile?.title ?? "Web Engineer"}</span>
+                  <div className="text-center md:text-left">
+                    <div className="inline-flex items-center gap-2 rounded-full bg-[#e4f1ef] px-4 py-2 text-xs font-medium tracking-[0.16em] text-[#3f7775]">
+                      <span aria-hidden="true" className="h-2 w-2 rounded-full bg-[#5b9d97]" />
+                      <span>{profile?.title ?? "Web Engineer"}</span>
+                    </div>
+
+                    <h3 className="mt-6 font-serif text-3xl leading-tight text-[#285B63] md:text-4xl">
+                      <span className="block text-base tracking-[0.12em] text-[#bd8d83] md:text-lg">
+                        Hello,
+                      </span>
+                      <span className="mt-2 block">
+                        I&apos;m {profile?.name ?? "a Web Developer"}.
+                      </span>
+                    </h3>
+
+                    <div className="mt-7 border-t border-[#c9e0dc] pt-5">
+                      <p className="text-[0.68rem] font-semibold uppercase tracking-[0.25em] text-[#4f8f8a]">
+                        CURRENTLY LEARNING
+                      </p>
+                      <p className="mt-2 max-w-xl text-sm leading-8 text-[#718487]">
+                        {profile?.bio ?? "PythonとTypeScriptを学びながら、Webエンジニアとして成長しています。"}
+                      </p>
+                    </div>
+                  </div>
                 </div>
 
-                <h3 className="mt-6 font-serif text-3xl leading-tight text-[#285B63] md:text-4xl">
-                  <span className="block text-base tracking-[0.12em] text-[#bd8d83] md:text-lg">
-                    Hello,
-                  </span>
-                  <span className="mt-2 block">
-                    I&apos;m {profile?.name ?? "a Web Developer"}.
-                  </span>
-                </h3>
+                <span className="absolute bottom-4 right-6 z-10 text-xs font-medium tracking-wide text-[#3f7775]">
+                  タップしてWorksを見る ↗
+                </span>
+              </button>
 
-                <div className="mt-7 border-t border-[#c9e0dc] pt-5">
-                  <p className="text-[0.68rem] font-semibold uppercase tracking-[0.25em] text-[#4f8f8a]">
-                    CURRENTLY LEARNING
-                  </p>
-                  <p className="mt-2 max-w-xl text-sm leading-8 text-[#718487]">
-                    {profile?.bio ?? "PythonとTypeScriptを学びながら、Webエンジニアとして成長しています。"}
-                  </p>
+              <div aria-hidden={!isProfileFlipped} className="absolute inset-0 flex w-full flex-col overflow-hidden rounded-[2rem] border border-[#d8c8bc] bg-gradient-to-br from-[#fffdfa] via-[#f8f1eb] to-[#e8f4f1] p-6 text-left shadow-[0_20px_50px_rgba(40,91,99,0.1)] [transform:rotateY(180deg)] [backface-visibility:hidden] md:p-8">
+                <div className="mb-5 flex items-end justify-between gap-3">
+                  <div>
+                    <p className="text-[0.65rem] font-semibold uppercase tracking-[0.3em] text-[#bd8d83]">MY CREATIONS</p>
+                    <span className="mt-1 block font-serif text-3xl text-[#285B63]">Works</span>
+                  </div>
+                  <button type="button" onClick={() => setIsProfileFlipped(false)} tabIndex={isProfileFlipped ? 0 : -1} className="pb-1 text-xs text-[#3f7775] underline underline-offset-4">プロフィールに戻る ↻</button>
                 </div>
+
+                {works.length > 0 ? (
+                  <div className="grid flex-1 grid-cols-2 gap-3">
+                    {works.slice(0, 2).map((work, index) => (
+                      <div key={work.id} className="min-w-0 overflow-hidden rounded-2xl border border-white/80 bg-white/80 p-2 shadow-sm md:p-3">
+                        <div className="h-24 overflow-hidden rounded-xl bg-[#e8f4f1] md:h-32">
+                          <img
+                            src={work.has_image ? `${API_BASE_URL}/works/${work.id}/image` : index === 0 ? "/works-shell-beach.png" : "/my-projects-beach.png"}
+                            alt={work.title}
+                            className="h-full w-full object-cover"
+                          />
+                        </div>
+                        <p className="mt-2 line-clamp-1 font-serif text-sm text-[#285B63] md:text-base">{work.title}</p>
+                        <p className="mt-1 line-clamp-2 text-xs leading-5 text-[#718487]">{work.description || "作品の詳細はWorksセクションをご覧ください。"}</p>
+                      </div>
+                    ))}
+                  </div>
+                ) : (
+                  <div className="flex flex-1 items-center justify-center rounded-2xl bg-white/70 px-5 text-center text-sm text-[#718487]">
+                    現在、掲載中の作品はありません。
+                  </div>
+                )}
+
+                <a href="#works" tabIndex={isProfileFlipped ? 0 : -1} className="mt-4 self-end text-xs font-medium text-[#3f7775] underline decoration-[#8fc6be] underline-offset-4">
+                  作品一覧へ ↓
+                </a>
               </div>
             </div>
           </div>
