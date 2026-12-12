@@ -101,8 +101,8 @@ useEffect(() => {
             PORTFOLIO
           </a>
           <div className="flex gap-7 text-sm">
-            <a href="#about">About</a>
-            <a href="#works">Works</a>
+            <a href="#about" onClick={() => setIsProfileFlipped(false)}>About</a>
+            <a href="#works" onClick={() => setIsProfileFlipped(true)}>Works</a>
             <a href="#skills">Skills</a>
             <button
   type="button"
@@ -186,27 +186,27 @@ useEffect(() => {
         </div>
       </section>
 
-      {/* About */}
-      <section id="about" className="py-24 px-6">
-        <div className="mx-auto max-w-5xl">
-          <p className="text-center text-xs tracking-[0.4em] text-[#D99A8B]">
-            ABOUT ME
-          </p>
-          <h2 className="mt-3 mb-14 text-center font-serif text-4xl text-[#285B63]">
-            Profile
-          </h2>
+      {/* Profile / Works flip page */}
+      <section id="about" className="[perspective:1600px]">
+        <div className={`relative grid [transform-style:preserve-3d] transition-transform duration-700 motion-reduce:transition-none ${isProfileFlipped ? "[transform:rotateY(180deg)]" : ""}`}>
+          <button
+            type="button"
+            onClick={() => setIsProfileFlipped(true)}
+            aria-label="プロフィールのページをめくってWorksを見る"
+            aria-pressed={isProfileFlipped}
+            aria-hidden={isProfileFlipped}
+            tabIndex={isProfileFlipped ? -1 : 0}
+            className="relative [grid-area:1/1] flex w-full flex-col items-center overflow-hidden bg-[#faf7f1] px-6 py-24 text-left [backface-visibility:hidden]"
+          >
+            <div className="mx-auto w-full max-w-5xl">
+              <p className="text-center text-xs tracking-[0.4em] text-[#D99A8B]">
+                ABOUT ME
+              </p>
+              <h2 className="mt-3 mb-14 text-center font-serif text-4xl text-[#285B63]">
+                Profile
+              </h2>
 
-          <div className="[perspective:1400px]">
-            <div className={`relative rounded-[2rem] transition-transform duration-700 [transform-style:preserve-3d] motion-reduce:transition-none md:min-h-[400px] ${isProfileFlipped ? "[transform:rotateY(180deg)]" : ""}`}>
-              <button
-                type="button"
-                onClick={() => setIsProfileFlipped(true)}
-                aria-label="カードをめくってWorksを見る"
-                aria-pressed={isProfileFlipped}
-                aria-hidden={isProfileFlipped}
-                tabIndex={isProfileFlipped ? -1 : 0}
-                className="relative block w-full min-h-[520px] overflow-hidden rounded-[2rem] border border-[#c9e0dc] bg-gradient-to-br from-white via-[#f5fbfa] to-[#e8f4f1] p-6 text-left shadow-[0_20px_50px_rgba(40,91,99,0.08)] [backface-visibility:hidden] md:min-h-[400px] md:p-12"
-              >
+              <div className="relative isolate overflow-hidden rounded-[2rem] border border-[#c9e0dc] bg-gradient-to-br from-white via-[#f5fbfa] to-[#e8f4f1] p-6 shadow-[0_20px_50px_rgba(40,91,99,0.08)] md:p-12">
                 <svg
                   aria-hidden="true"
                   viewBox="0 0 1440 160"
@@ -217,7 +217,7 @@ useEffect(() => {
                   <path fill="#8fc6be" d="M0 108c170-36 310 20 500 4s290-47 470-8 310 56 470 12v50H0z" />
                 </svg>
 
-                <div className="relative z-10 grid h-full items-center gap-9 md:grid-cols-[240px_minmax(0,1fr)] md:gap-14">
+                <div className="relative z-10 grid items-center gap-9 md:grid-cols-[240px_minmax(0,1fr)] md:gap-14">
                   <div
                     className="mx-auto h-52 w-52 shrink-0 rounded-full border-[8px] border-white bg-cover bg-center shadow-xl ring-1 ring-[#eadfd5]"
                     style={{
@@ -234,12 +234,8 @@ useEffect(() => {
                     </div>
 
                     <h3 className="mt-6 font-serif text-3xl leading-tight text-[#285B63] md:text-4xl">
-                      <span className="block text-base tracking-[0.12em] text-[#bd8d83] md:text-lg">
-                        Hello,
-                      </span>
-                      <span className="mt-2 block">
-                        I&apos;m {profile?.name ?? "a Web Developer"}.
-                      </span>
+                      <span className="block text-base tracking-[0.12em] text-[#bd8d83] md:text-lg">Hello,</span>
+                      <span className="mt-2 block">I&apos;m {profile?.name ?? "a Web Developer"}.</span>
                     </h3>
 
                     <div className="mt-7 border-t border-[#c9e0dc] pt-5">
@@ -254,133 +250,68 @@ useEffect(() => {
                 </div>
 
                 <span className="absolute bottom-4 right-6 z-10 text-xs font-medium tracking-wide text-[#3f7775]">
-                  タップしてWorksを見る ↗
+                  ページをめくってWorksを見る ↗
                 </span>
-              </button>
-
-              <div aria-hidden={!isProfileFlipped} className="absolute inset-0 flex w-full flex-col overflow-hidden rounded-[2rem] border border-[#d8c8bc] bg-gradient-to-br from-[#fffdfa] via-[#f8f1eb] to-[#e8f4f1] p-6 text-left shadow-[0_20px_50px_rgba(40,91,99,0.1)] [transform:rotateY(180deg)] [backface-visibility:hidden] md:p-8">
-                <div className="mb-5 flex items-end justify-between gap-3">
-                  <div>
-                    <p className="text-[0.65rem] font-semibold uppercase tracking-[0.3em] text-[#bd8d83]">MY CREATIONS</p>
-                    <span className="mt-1 block font-serif text-3xl text-[#285B63]">Works</span>
-                  </div>
-                  <button type="button" onClick={() => setIsProfileFlipped(false)} tabIndex={isProfileFlipped ? 0 : -1} className="pb-1 text-xs text-[#3f7775] underline underline-offset-4">プロフィールに戻る ↻</button>
-                </div>
-
-                {works.length > 0 ? (
-                  <div className="grid flex-1 grid-cols-2 gap-3">
-                    {works.slice(0, 2).map((work, index) => (
-                      <div key={work.id} className="min-w-0 overflow-hidden rounded-2xl border border-white/80 bg-white/80 p-2 shadow-sm md:p-3">
-                        <div className="h-24 overflow-hidden rounded-xl bg-[#e8f4f1] md:h-32">
-                          <img
-                            src={work.has_image ? `${API_BASE_URL}/works/${work.id}/image` : index === 0 ? "/works-shell-beach.png" : "/my-projects-beach.png"}
-                            alt={work.title}
-                            className="h-full w-full object-cover"
-                          />
-                        </div>
-                        <p className="mt-2 line-clamp-1 font-serif text-sm text-[#285B63] md:text-base">{work.title}</p>
-                        <p className="mt-1 line-clamp-2 text-xs leading-5 text-[#718487]">{work.description || "作品の詳細はWorksセクションをご覧ください。"}</p>
-                      </div>
-                    ))}
-                  </div>
-                ) : (
-                  <div className="flex flex-1 items-center justify-center rounded-2xl bg-white/70 px-5 text-center text-sm text-[#718487]">
-                    現在、掲載中の作品はありません。
-                  </div>
-                )}
-
-                <a href="#works" tabIndex={isProfileFlipped ? 0 : -1} className="mt-4 self-end text-xs font-medium text-[#3f7775] underline decoration-[#8fc6be] underline-offset-4">
-                  作品一覧へ ↓
-                </a>
               </div>
+            </div>
+          </button>
+
+          <div
+            id="works"
+            aria-hidden={!isProfileFlipped}
+            className="relative isolate [grid-area:1/1] overflow-hidden bg-[#f2e9e1] px-6 py-16 [transform:rotateY(180deg)] [backface-visibility:hidden] md:py-24"
+          >
+            <svg
+              aria-hidden="true"
+              viewBox="0 0 1440 96"
+              preserveAspectRatio="none"
+              className="pointer-events-none absolute inset-x-0 top-0 h-16 w-full md:h-24"
+            >
+              <path fill="#faf7f1" d="M0 24 C70 28 110 36 200 31 S340 38 430 50 S560 70 680 58 S830 48 940 63 S1060 86 1180 78 S1360 70 1440 80 L1440 0 H0 Z" />
+              <path fill="none" stroke="#ffffff" strokeOpacity="0.38" strokeWidth="12" strokeLinecap="round" d="M0 24 C70 28 110 36 200 31 S340 38 430 50 S560 70 680 58 S830 48 940 63 S1060 86 1180 78 S1360 70 1440 80" />
+              <path fill="none" stroke="#ffffff" strokeOpacity="0.9" strokeWidth="3" strokeLinecap="round" d="M0 24 C70 28 110 36 200 31 S340 38 430 50 S560 70 680 58 S830 48 940 63 S1060 86 1180 78 S1360 70 1440 80" />
+              <path fill="none" stroke="#ffffff" strokeOpacity="0.88" strokeWidth="2.5" strokeLinecap="round" strokeDasharray="2 9" d="M0 24 C70 28 110 36 200 31 S340 38 430 50 S560 70 680 58 S830 48 940 63 S1060 86 1180 78 S1360 70 1440 80" />
+              <path fill="none" stroke="#8fc6be" strokeOpacity="0.3" strokeWidth="2" d="M0 34 C70 38 120 44 220 40 S390 49 500 60 S650 78 760 68 S900 59 1010 72 S1210 89 1320 82 S1400 78 1440 80" />
+            </svg>
+
+            <div className="relative z-10 mx-auto max-w-5xl">
+              <p className="text-center text-xs tracking-[0.4em] text-[#bd8d83]">MY CREATIONS</p>
+              <h2 className="mt-3 text-center font-serif text-4xl text-[#285B63]">Works</h2>
+              <p className="mt-5 mb-14 text-center text-sm text-[#49676a]">これまでの制作実績をご紹介します。</p>
+
+              <div className="grid grid-cols-1 justify-items-center gap-8 md:grid-cols-3 md:justify-items-start">
+                {works.length > 0 ? (
+                  works.map((work, index) => (
+                    <article key={work.id} className="w-full max-w-[232px] rounded-[1.6rem] bg-white p-7 text-center shadow-sm transition hover:-translate-y-1 hover:shadow-lg">
+                      <div className="mx-auto h-56 w-full overflow-hidden rounded-2xl bg-[#e8f4f1]">
+                        <img
+                          src={work.has_image ? `${API_BASE_URL}/works/${work.id}/image` : index === 0 ? "/works-shell-beach.png" : "/my-projects-beach.png"}
+                          alt={work.title}
+                          className="h-full w-full object-cover"
+                        />
+                      </div>
+                      <h3 className="mt-6 font-serif text-xl leading-relaxed text-[#285B63]">{work.title}</h3>
+                      <p className="mt-3 text-sm leading-6 text-[#718487]">{work.description || "説明はありません"}</p>
+                    </article>
+                  ))
+                ) : (
+                  <p className="text-center text-[#718487] md:col-span-3">現在、掲載中の作品はありません。</p>
+                )}
+              </div>
+
+              <button
+                type="button"
+                onClick={() => setIsProfileFlipped(false)}
+                aria-label="Profileに戻る"
+                tabIndex={isProfileFlipped ? 0 : -1}
+                className="absolute right-0 top-0 rounded-full border border-[#c9e0dc] bg-white/80 px-4 py-2 text-xs font-medium text-[#3f7775] shadow-sm transition hover:bg-white"
+              >
+                Profileに戻る ↻
+              </button>
             </div>
           </div>
         </div>
       </section>
-      {/* Works */}
-      <section id="works" className="relative isolate overflow-hidden bg-[#f2e9e1] px-6 py-24">
-        <svg
-          aria-hidden="true"
-          viewBox="0 0 1440 96"
-          preserveAspectRatio="none"
-          className="pointer-events-none absolute inset-x-0 top-0 h-16 w-full md:h-24"
-        >
-          <path fill="#faf7f1" d="M0 24 C70 28 110 36 200 31 S340 38 430 50 S560 70 680 58 S830 48 940 63 S1060 86 1180 78 S1360 70 1440 80 L1440 0 H0 Z" />
-          <path fill="none" stroke="#ffffff" strokeOpacity="0.38" strokeWidth="12" strokeLinecap="round" d="M0 24 C70 28 110 36 200 31 S340 38 430 50 S560 70 680 58 S830 48 940 63 S1060 86 1180 78 S1360 70 1440 80" />
-          <path fill="none" stroke="#ffffff" strokeOpacity="0.9" strokeWidth="3" strokeLinecap="round" d="M0 24 C70 28 110 36 200 31 S340 38 430 50 S560 70 680 58 S830 48 940 63 S1060 86 1180 78 S1360 70 1440 80" />
-          <path fill="none" stroke="#ffffff" strokeOpacity="0.88" strokeWidth="2.5" strokeLinecap="round" strokeDasharray="2 9" d="M0 24 C70 28 110 36 200 31 S340 38 430 50 S560 70 680 58 S830 48 940 63 S1060 86 1180 78 S1360 70 1440 80" />
-          <path fill="none" stroke="#8fc6be" strokeOpacity="0.3" strokeWidth="2" d="M0 34 C70 38 120 44 220 40 S390 49 500 60 S650 78 760 68 S900 59 1010 72 S1210 89 1320 82 S1400 78 1440 80" />
-        </svg>
-        <div className="relative z-10 mx-auto max-w-5xl">
-          <p className="text-center text-xs tracking-[0.4em] text-[#bd8d83]">
-            MY CREATIONS
-          </p>
-
-          <h2 className="text-center text-4xl font-serif mt-3 mb-5">
-            Works
-          </h2>
-
-          <p className="text-center text-sm mb-14">
-            これまでの制作実績をご紹介します。
-          </p>
-
-          <div className="grid md:grid-cols-2 gap-8">
-
-            {/* Portfolio Website */}
-            
-<div className="grid md:grid-cols-2 gap-8">
-  {works.length > 0 ? (
-    works.map((work, index) => (
-      <div
-        key={work.id}
-        className="bg-white rounded-3xl p-7 shadow-sm hover:shadow-lg transition"
-      >
-        
-<div className="h-56 rounded-2xl overflow-hidden bg-cover bg-center">
-  {work.has_image ? (
-    <img
-      src={`${API_BASE_URL}/works/${work.id}/image`}
-      alt={work.title}
-      className="w-full h-full object-cover"
-    />
-  ) : (
-    <img
-      src={
-        index === 0
-          ? "/works-shell-beach.png"
-          : "/my-projects-beach.png"
-      }
-      alt={work.title}
-      className="w-full h-full object-cover"
-    />
-  )}
-</div>
-
-    
-
-        <h3 className="font-serif text-xl text-center mt-6">
-          {work.title}
-        </h3>
-
-        <p className="text-center text-sm mt-3 text-[#718487]">
-          {work.description || "説明はありません"}
-        </p>
-      </div>
-    ))
-  ) : (
-    <p className="text-center text-[#718487] col-span-2">
-      現在、掲載中の作品はありません。
-    </p>
-  )}
-</div>
-
-            </div>
-
-          </div>
-        
-      </section>
-
-
       {/* Skills */}
       <section id="skills" className="relative isolate overflow-hidden bg-[#faf7f1] px-6 py-24">
         <svg
