@@ -24,3 +24,65 @@ body {
   color: var(--foreground);
   font-family: Arial, Helvetica, sans-serif;
 }
+
+@keyframes ocean-drift {
+  0% { transform: scale(1.02) translate3d(0, 0, 0); }
+  100% { transform: scale(1.08) translate3d(-0.6%, 0.35%, 0); }
+}
+
+@keyframes ocean-shimmer {
+  0%, 100% { opacity: 0.08; background-position: 0% 50%; }
+  50% { opacity: 0.34; background-position: 100% 50%; }
+}
+
+@keyframes foam-breathe {
+  0%, 100% { opacity: 0.28; }
+  50% { opacity: 0.62; }
+}
+
+@keyframes gentle-float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-5px); }
+}
+
+.ocean-photo-drift {
+  animation: ocean-drift 28s ease-in-out infinite alternate;
+  will-change: transform;
+}
+
+.ocean-glimmer {
+  isolation: isolate;
+  overflow: hidden;
+}
+
+.ocean-glimmer::before {
+  position: absolute;
+  z-index: 0;
+  inset: -15%;
+  content: "";
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse at 65% 38%, rgb(255 255 255 / 48%), transparent 28%),
+    linear-gradient(115deg, transparent 36%, rgb(255 255 255 / 20%) 49%, transparent 62%);
+  background-size: 180% 180%;
+  mix-blend-mode: screen;
+  animation: ocean-shimmer 9s ease-in-out infinite;
+}
+
+.foam-glow {
+  animation: foam-breathe 8s ease-in-out infinite;
+}
+
+.gentle-float {
+  animation: gentle-float 7s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ocean-photo-drift,
+  .ocean-glimmer::before,
+  .foam-glow,
+  .gentle-float {
+    animation: none !important;
+    will-change: auto;
+  }
+}

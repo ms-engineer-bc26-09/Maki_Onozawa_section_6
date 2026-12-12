@@ -121,11 +121,11 @@ useEffect(() => {
         <div className="grid md:grid-cols-5 gap-2 overflow-hidden rounded-3xl">
 
           <div
-  className="md:col-span-3 min-h-[570px] bg-cover bg-center relative flex items-end"
+  className="md:col-span-3 min-h-[570px] bg-cover bg-center relative flex items-end overflow-hidden"
 >
   
 <div
-  className="absolute inset-0 bg-cover bg-center"
+  className="absolute inset-0 bg-cover bg-center ocean-photo-drift"
   style={{
     backgroundImage: 'url("/my-photo.png")',
     filter: "brightness(1.30) saturate(1.25) contrast(1.08) sepia(0.03)"
@@ -164,13 +164,13 @@ useEffect(() => {
 }}
             />
             <div
-              className="min-h-[280px] bg-cover bg-center relative flex items-center justify-center"
+              className="ocean-glimmer min-h-[280px] bg-cover bg-center relative flex items-center justify-center"
               style={{
                 backgroundImage:
                   "url(https://images.unsplash.com/photo-1723131208076-c92b4974b476?auto=format&fit=crop&w=1000&q=85)"
               }}
             >
-              <div className="bg-[#faf7f1]/85 p-8 m-6 text-center rounded-xl">
+              <div className="relative z-10 rounded-2xl border border-white/60 bg-[#faf7f1]/85 p-8 m-6 text-center shadow-[0_16px_40px_rgba(40,91,99,0.14)] backdrop-blur-sm">
                 <p className="text-xs tracking-[0.3em] text-[#bd8d83]">
                   SEASIDE ELEGANCE
                 </p>
@@ -219,7 +219,7 @@ useEffect(() => {
 
                 <div className="relative z-10 grid items-center gap-9 md:grid-cols-[240px_minmax(0,1fr)] md:gap-14">
                   <div
-                    className="mx-auto h-52 w-52 shrink-0 rounded-full border-[8px] border-white bg-cover bg-center shadow-xl ring-1 ring-[#eadfd5]"
+                    className="gentle-float mx-auto h-52 w-52 shrink-0 rounded-full border-[8px] border-white bg-cover bg-center shadow-xl ring-1 ring-[#eadfd5]"
                     style={{
                       backgroundImage: profile?.has_image
                         ? 'url("' + API_BASE_URL + '/profile/image")'
@@ -268,7 +268,7 @@ useEffect(() => {
               className="pointer-events-none absolute inset-0 z-0 h-full w-full"
             >
               <path fill="#f2e9e1" d="M0 35 C140 -15 210 62 350 42 S540 -18 690 26 S870 70 1015 38 S1210 -8 1340 28 S1400 42 1440 20 L1440 1000 H0 Z" />
-              <path fill="none" stroke="#ffffff" strokeOpacity="0.38" strokeWidth="14" strokeLinecap="round" d="M0 35 C140 -15 210 62 350 42 S540 -18 690 26 S870 70 1015 38 S1210 -8 1340 28 S1400 42 1440 20" />
+              <path fill="none" stroke="#ffffff" strokeOpacity="0.38" strokeWidth="14" className="foam-glow" strokeLinecap="round" d="M0 35 C140 -15 210 62 350 42 S540 -18 690 26 S870 70 1015 38 S1210 -8 1340 28 S1400 42 1440 20" />
               <path fill="none" stroke="#ffffff" strokeOpacity="0.9" strokeWidth="3" strokeLinecap="round" d="M0 35 C140 -15 210 62 350 42 S540 -18 690 26 S870 70 1015 38 S1210 -8 1340 28 S1400 42 1440 20" />
               <path fill="none" stroke="#8fc6be" strokeOpacity="0.4" strokeWidth="2" d="M0 44 C140 -6 210 71 350 51 S540 -9 690 35 S870 79 1015 47 S1210 1 1340 37 S1400 51 1440 29" />
             </svg>
@@ -281,12 +281,12 @@ useEffect(() => {
               <div className="grid grid-cols-1 justify-items-center gap-8 md:grid-cols-3 md:justify-items-start">
                 {works.length > 0 ? (
                   works.map((work, index) => (
-                    <article key={work.id} className="w-full max-w-[232px] rounded-[1.6rem] bg-white p-7 text-center shadow-sm transition hover:-translate-y-1 hover:shadow-lg">
+                    <article key={work.id} className="group w-full max-w-[232px] rounded-[1.6rem] bg-white p-7 text-center shadow-sm transition hover:-translate-y-1 hover:shadow-lg">
                       <div className="mx-auto h-56 w-full overflow-hidden rounded-2xl bg-[#e8f4f1]">
                         <img
                           src={work.has_image ? `${API_BASE_URL}/works/${work.id}/image` : index === 0 ? "/works-shell-beach.png" : "/my-projects-beach.png"}
                           alt={work.title}
-                          className="h-full w-full object-cover"
+                          className="h-full w-full object-cover transition duration-700 group-hover:scale-105"
                         />
                       </div>
                       <h3 className="mt-6 font-serif text-xl leading-relaxed text-[#285B63]">{work.title}</h3>
@@ -321,7 +321,7 @@ useEffect(() => {
         >
           <path fill="#f2e9e1" d="M0 12 C70 -5 130 20 200 12 S340 -9 430 10 S560 27 680 13 S830 -7 940 12 S1060 26 1180 10 S1360 -8 1440 14 L1440 80 C1360 70 1300 76 1180 78 S1060 86 940 63 S830 48 680 58 S560 70 430 50 S340 38 200 31 S70 28 0 24 Z" />
           <path fill="none" stroke="#ffffff" strokeOpacity="0.7" strokeWidth="2" strokeLinecap="round" d="M0 12 C70 -5 130 20 200 12 S340 -9 430 10 S560 27 680 13 S830 -7 940 12 S1060 26 1180 10 S1360 -8 1440 14" />
-          <path fill="none" stroke="#ffffff" strokeOpacity="0.38" strokeWidth="12" strokeLinecap="round" d="M0 24 C70 28 110 36 200 31 S340 38 430 50 S560 70 680 58 S830 48 940 63 S1060 86 1180 78 S1360 70 1440 80" />
+          <path fill="none" stroke="#ffffff" strokeOpacity="0.38" strokeWidth="12" className="foam-glow" strokeLinecap="round" d="M0 24 C70 28 110 36 200 31 S340 38 430 50 S560 70 680 58 S830 48 940 63 S1060 86 1180 78 S1360 70 1440 80" />
           <path fill="none" stroke="#ffffff" strokeOpacity="0.9" strokeWidth="3" strokeLinecap="round" d="M0 24 C70 28 110 36 200 31 S340 38 430 50 S560 70 680 58 S830 48 940 63 S1060 86 1180 78 S1360 70 1440 80" />
           <path fill="none" stroke="#ffffff" strokeOpacity="0.88" strokeWidth="2.5" strokeLinecap="round" strokeDasharray="2 9" d="M0 24 C70 28 110 36 200 31 S340 38 430 50 S560 70 680 58 S830 48 940 63 S1060 86 1180 78 S1360 70 1440 80" />
           <path fill="none" stroke="#8fc6be" strokeOpacity="0.3" strokeWidth="2" d="M0 34 C70 38 120 44 220 40 S390 49 500 60 S650 78 760 68 S900 59 1010 72 S1210 89 1320 82 S1400 78 1440 80" />
