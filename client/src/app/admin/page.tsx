@@ -6,8 +6,6 @@ import { notFound } from "next/navigation";
 import { adminAuth } from "@/lib/firebase-admin";
 import AdminClient from "./AdminClient";
 
-export const instant = false;
-
 export default function AdminPage() {
   return (
     <Suspense fallback={<main>認証状態を確認しています...</main>}>
@@ -29,9 +27,17 @@ async function AdminPageContent() {
   }
 
   try {
-    // Firebase Admin SDKで認証を検証
+
+  // Firebase Admin SDKで認証を検証
     const decodedClaims =
       await adminAuth.verifySessionCookie(sessionCookie, true);
+
+    // 管理者以外はアクセス禁止
+    const allowedEmail = process.env.ADMIN_EMAIL?.trim().toLowerCase();
+    const userEmail = decodedClaims.email?.trim().toLowerCase();
+    if (!allowedEmail || !userEmail || userEmail !== allowedEmail) {
+      notFound();
+    }
 
     return (
       <AdminClient

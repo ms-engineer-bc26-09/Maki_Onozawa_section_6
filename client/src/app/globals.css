@@ -24,3 +24,148 @@ body {
   color: var(--foreground);
   font-family: Arial, Helvetica, sans-serif;
 }
+
+.seashell-decoration {
+  display: block;
+  object-fit: contain;
+  filter: saturate(0.78);
+}
+
+@keyframes ocean-shimmer {
+  0%, 100% { opacity: 0.28; background-position: 0% 50%; }
+  50% { opacity: 0.98; background-position: 100% 50%; }
+}
+
+@keyframes ocean-bokeh {
+  0%, 100% { opacity: 0.28; filter: brightness(1); }
+  50% { opacity: 0.68; filter: brightness(1.25); }
+}
+
+@keyframes sparkle-twinkle {
+  0%, 100% { opacity: 0.22; filter: brightness(1); }
+  50% { opacity: 0.68; filter: brightness(1.28); }
+}
+
+@keyframes foam-breathe {
+  0%, 100% { opacity: 0.4; }
+  50% { opacity: 1; }
+}
+
+@keyframes foam-flow {
+  to { stroke-dashoffset: -44; }
+}
+
+.soft-seaside-tone {
+  filter: brightness(0.98) saturate(0.92) contrast(1.02);
+}
+
+.hero-ocean-surface {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+}
+
+.hero-ocean-surface::before {
+  position: absolute;
+  z-index: 1;
+  top: 20%;
+  left: 0;
+  width: 100%;
+  height: 38%;
+  content: "";
+  pointer-events: none;
+  background-image:
+    radial-gradient(circle at 8% 48%, rgb(255 255 255 / 76%) 0 2px, transparent 10px),
+    radial-gradient(circle at 17% 26%, rgb(212 252 255 / 62%) 0 1.5px, transparent 8px),
+    radial-gradient(circle at 29% 72%, rgb(255 255 255 / 72%) 0 2px, transparent 11px),
+    radial-gradient(circle at 41% 40%, rgb(255 255 255 / 58%) 0 1.5px, transparent 8px),
+    radial-gradient(circle at 55% 64%, rgb(221 253 255 / 70%) 0 2px, transparent 10px),
+    radial-gradient(circle at 68% 31%, rgb(255 255 255 / 62%) 0 1.5px, transparent 8px),
+    radial-gradient(circle at 81% 59%, rgb(255 255 255 / 72%) 0 2px, transparent 11px),
+    radial-gradient(circle at 94% 38%, rgb(209 250 255 / 60%) 0 1.5px, transparent 8px);
+  mix-blend-mode: screen;
+  filter: blur(0.4px) drop-shadow(0 0 4px rgb(255 255 255 / 65%));
+  animation: ocean-bokeh 4.2s ease-in-out infinite;
+}
+
+.hero-ocean-surface::after {
+  position: absolute;
+  z-index: 2;
+  top: 20%;
+  left: 0;
+  width: 100%;
+  height: 38%;
+  content: "";
+  pointer-events: none;
+  background-image:
+    radial-gradient(ellipse 1px 5px at 22% 45%, rgb(255 255 255 / 74%) 0 1px, transparent 6px),
+    radial-gradient(ellipse 5px 1px at 22% 45%, rgb(255 255 255 / 68%) 0 1px, transparent 6px),
+    radial-gradient(circle at 22% 45%, rgb(255 255 255 / 78%) 0 1.2px, transparent 5px),
+    radial-gradient(ellipse 1px 4px at 63% 62%, rgb(220 252 255 / 72%) 0 1px, transparent 5px),
+    radial-gradient(ellipse 4px 1px at 63% 62%, rgb(220 252 255 / 68%) 0 1px, transparent 5px),
+    radial-gradient(circle at 63% 62%, rgb(255 255 255 / 74%) 0 1px, transparent 4px),
+    radial-gradient(ellipse 1px 4px at 84% 34%, rgb(255 255 255 / 68%) 0 1px, transparent 5px),
+    radial-gradient(ellipse 4px 1px at 84% 34%, rgb(255 255 255 / 62%) 0 1px, transparent 5px);
+  mix-blend-mode: screen;
+  filter: blur(0.4px) drop-shadow(0 0 3px rgb(255 255 255 / 72%));
+  animation: sparkle-twinkle 3.2s ease-in-out infinite;
+}
+
+.ocean-glimmer {
+  isolation: isolate;
+  overflow: hidden;
+}
+
+.ocean-glimmer::before {
+  position: absolute;
+  z-index: 0;
+  inset: -15% -10% -15% 42%;
+  content: "";
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse at 68% 38%, rgb(255 255 255 / 54%), transparent 24%),
+    radial-gradient(ellipse at 82% 69%, rgb(201 242 244 / 42%), transparent 20%),
+    radial-gradient(ellipse at 56% 54%, rgb(255 255 255 / 34%), transparent 18%);
+  background-size: 180% 180%;
+  mix-blend-mode: screen;
+  animation: ocean-shimmer 6.5s ease-in-out infinite;
+}
+
+.ocean-glimmer::after {
+  position: absolute;
+  z-index: 1;
+  top: 16%;
+  right: -4%;
+  width: 58%;
+  height: 65%;
+  content: "";
+  pointer-events: none;
+  background-image:
+    radial-gradient(circle at 16% 32%, rgb(255 255 255 / 72%) 0 1.5px, transparent 7px),
+    radial-gradient(circle at 45% 64%, rgb(255 255 255 / 58%) 0 1.3px, transparent 7px),
+    radial-gradient(circle at 73% 43%, rgb(219 250 252 / 72%) 0 1.5px, transparent 8px),
+    radial-gradient(circle at 91% 76%, rgb(255 255 255 / 55%) 0 1px, transparent 6px);
+  mix-blend-mode: screen;
+  filter: blur(0.5px) drop-shadow(0 0 4px rgb(255 255 255 / 72%));
+  animation: sparkle-twinkle 5s ease-in-out infinite;
+}
+.foam-glow {
+  filter: drop-shadow(0 0 4px rgb(255 255 255 / 70%));
+  animation: foam-breathe 3.8s ease-in-out infinite;
+}
+
+.foam-flow {
+  animation: foam-flow 12s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-ocean-surface::before,
+  .hero-ocean-surface::after,
+  .ocean-glimmer::before,
+  .ocean-glimmer::after,
+  .foam-glow,
+  .foam-flow {
+    animation: none !important;
+    will-change: auto;
+  }
+}
