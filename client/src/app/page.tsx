@@ -187,38 +187,53 @@ useEffect(() => {
 
       {/* About */}
       <section id="about" className="py-24 px-6">
-        <div className="max-w-4xl mx-auto">
+        <div className="mx-auto max-w-5xl">
           <p className="text-center text-xs tracking-[0.4em] text-[#D99A8B]">
             ABOUT ME
           </p>
-          <h2 className="text-center text-4xl font-serif mt-3 mb-16 text-[#285B63]">
-  Profile
-</h2>
-          <div className="flex flex-col md:flex-row items-center gap-12">
-            <div className="w-52 h-52 shrink-0 rounded-full bg-cover bg-center border-8 border-white shadow-lg"
-  style={{
-  backgroundImage: profile?.has_image
-    ? `url("${API_BASE_URL}/profile/image")`
-    : 'url("/profile-photo.png")',
-    
-  }}
-/>
-<h3 className="font-serif text-2xl mb-5 text-[#285B63]">
-  <>Hello,<br />I&apos;m {profile?.name ?? "a Web Developer"}.</>
-</h3>
-            {profile?.title && <p className="-mt-10 text-sm text-[#718487]">{profile.title}</p>}
-          
-            <div>
-              
-              <p className="text-sm leading-8 text-[#718487]">
-  {profile?.bio ?? "はじめまして。私のポートフォリオをご覧いただきありがとうございます。"}
-</p>
+          <h2 className="mt-3 mb-14 text-center font-serif text-4xl text-[#285B63]">
+            Profile
+          </h2>
+
+          <div className="rounded-[2rem] border border-[#eadfd5] bg-white/75 p-6 shadow-[0_20px_50px_rgba(40,91,99,0.08)] md:p-12">
+            <div className="grid items-center gap-9 md:grid-cols-[240px_minmax(0,1fr)] md:gap-14">
+              <div
+                className="mx-auto h-52 w-52 shrink-0 rounded-full border-[8px] border-white bg-cover bg-center shadow-xl ring-1 ring-[#eadfd5]"
+                style={{
+                  backgroundImage: profile?.has_image
+                    ? 'url("' + API_BASE_URL + '/profile/image")'
+                    : 'url("/profile-photo.png")',
+                }}
+              />
+
+              <div className="text-center md:text-left">
+                <div className="inline-flex items-center gap-2 rounded-full bg-[#f2e9e1] px-4 py-2 text-xs font-medium tracking-[0.16em] text-[#49676a]">
+                  <span aria-hidden="true" className="h-2 w-2 rounded-full bg-[#d99a8b]" />
+                  <span>{profile?.title ?? "Web Engineer"}</span>
+                </div>
+
+                <h3 className="mt-6 font-serif text-3xl leading-tight text-[#285B63] md:text-4xl">
+                  <span className="block text-base tracking-[0.12em] text-[#bd8d83] md:text-lg">
+                    Hello,
+                  </span>
+                  <span className="mt-2 block">
+                    I&apos;m {profile?.name ?? "a Web Developer"}.
+                  </span>
+                </h3>
+
+                <div className="mt-7 border-t border-[#eadfd5] pt-5">
+                  <p className="text-[0.68rem] font-semibold uppercase tracking-[0.25em] text-[#bd8d83]">
+                    CURRENTLY LEARNING
+                  </p>
+                  <p className="mt-2 max-w-xl text-sm leading-8 text-[#718487]">
+                    {profile?.bio ?? "PythonとTypeScriptを学びながら、Webエンジニアとして成長しています。"}
+                  </p>
+                </div>
+              </div>
             </div>
           </div>
         </div>
       </section>
-
-
       {/* Works */}
       <section id="works" className="py-24 px-6 bg-[#f2e9e1]">
         <div className="max-w-5xl mx-auto">
