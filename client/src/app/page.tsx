@@ -259,19 +259,18 @@ useEffect(() => {
           <div
             id="works"
             aria-hidden={!isProfileFlipped}
-            className="relative isolate [grid-area:1/1] overflow-hidden bg-[#f2e9e1] px-6 py-16 [transform:rotateY(180deg)] [backface-visibility:hidden] md:py-24"
+            className="relative isolate [grid-area:1/1] overflow-hidden bg-[#faf7f1] px-6 py-16 [transform:rotateY(180deg)] [backface-visibility:hidden] md:py-24"
           >
             <svg
               aria-hidden="true"
-              viewBox="0 0 1440 96"
+              viewBox="0 0 1440 1000"
               preserveAspectRatio="none"
-              className="pointer-events-none absolute inset-x-0 top-0 h-16 w-full md:h-24"
+              className="pointer-events-none absolute inset-0 z-0 h-full w-full"
             >
-              <path fill="#faf7f1" d="M0 24 C70 28 110 36 200 31 S340 38 430 50 S560 70 680 58 S830 48 940 63 S1060 86 1180 78 S1360 70 1440 80 L1440 0 H0 Z" />
-              <path fill="none" stroke="#ffffff" strokeOpacity="0.38" strokeWidth="12" strokeLinecap="round" d="M0 24 C70 28 110 36 200 31 S340 38 430 50 S560 70 680 58 S830 48 940 63 S1060 86 1180 78 S1360 70 1440 80" />
-              <path fill="none" stroke="#ffffff" strokeOpacity="0.9" strokeWidth="3" strokeLinecap="round" d="M0 24 C70 28 110 36 200 31 S340 38 430 50 S560 70 680 58 S830 48 940 63 S1060 86 1180 78 S1360 70 1440 80" />
-              <path fill="none" stroke="#ffffff" strokeOpacity="0.88" strokeWidth="2.5" strokeLinecap="round" strokeDasharray="2 9" d="M0 24 C70 28 110 36 200 31 S340 38 430 50 S560 70 680 58 S830 48 940 63 S1060 86 1180 78 S1360 70 1440 80" />
-              <path fill="none" stroke="#8fc6be" strokeOpacity="0.3" strokeWidth="2" d="M0 34 C70 38 120 44 220 40 S390 49 500 60 S650 78 760 68 S900 59 1010 72 S1210 89 1320 82 S1400 78 1440 80" />
+              <path fill="#f2e9e1" d="M0 35 C140 -15 210 62 350 42 S540 -18 690 26 S870 70 1015 38 S1210 -8 1340 28 S1400 42 1440 20 L1440 1000 H0 Z" />
+              <path fill="none" stroke="#ffffff" strokeOpacity="0.38" strokeWidth="14" strokeLinecap="round" d="M0 35 C140 -15 210 62 350 42 S540 -18 690 26 S870 70 1015 38 S1210 -8 1340 28 S1400 42 1440 20" />
+              <path fill="none" stroke="#ffffff" strokeOpacity="0.9" strokeWidth="3" strokeLinecap="round" d="M0 35 C140 -15 210 62 350 42 S540 -18 690 26 S870 70 1015 38 S1210 -8 1340 28 S1400 42 1440 20" />
+              <path fill="none" stroke="#8fc6be" strokeOpacity="0.4" strokeWidth="2" d="M0 44 C140 -6 210 71 350 51 S540 -9 690 35 S870 79 1015 47 S1210 1 1340 37 S1400 51 1440 29" />
             </svg>
 
             <div className="relative z-10 mx-auto max-w-5xl">
@@ -320,7 +319,8 @@ useEffect(() => {
           preserveAspectRatio="none"
           className="pointer-events-none absolute inset-x-0 top-0 h-16 w-full md:h-24"
         >
-          <path fill="#f2e9e1" d="M0 24 C70 28 110 36 200 31 S340 38 430 50 S560 70 680 58 S830 48 940 63 S1060 86 1180 78 S1360 70 1440 80 L1440 0 H0 Z" />
+          <path fill="#f2e9e1" d="M0 12 C70 -5 130 20 200 12 S340 -9 430 10 S560 27 680 13 S830 -7 940 12 S1060 26 1180 10 S1360 -8 1440 14 L1440 80 C1360 70 1300 76 1180 78 S1060 86 940 63 S830 48 680 58 S560 70 430 50 S340 38 200 31 S70 28 0 24 Z" />
+          <path fill="none" stroke="#ffffff" strokeOpacity="0.7" strokeWidth="2" strokeLinecap="round" d="M0 12 C70 -5 130 20 200 12 S340 -9 430 10 S560 27 680 13 S830 -7 940 12 S1060 26 1180 10 S1360 -8 1440 14" />
           <path fill="none" stroke="#ffffff" strokeOpacity="0.38" strokeWidth="12" strokeLinecap="round" d="M0 24 C70 28 110 36 200 31 S340 38 430 50 S560 70 680 58 S830 48 940 63 S1060 86 1180 78 S1360 70 1440 80" />
           <path fill="none" stroke="#ffffff" strokeOpacity="0.9" strokeWidth="3" strokeLinecap="round" d="M0 24 C70 28 110 36 200 31 S340 38 430 50 S560 70 680 58 S830 48 940 63 S1060 86 1180 78 S1360 70 1440 80" />
           <path fill="none" stroke="#ffffff" strokeOpacity="0.88" strokeWidth="2.5" strokeLinecap="round" strokeDasharray="2 9" d="M0 24 C70 28 110 36 200 31 S340 38 430 50 S560 70 680 58 S830 48 940 63 S1060 86 1180 78 S1360 70 1440 80" />
