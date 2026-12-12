@@ -25,6 +25,12 @@ body {
   font-family: Arial, Helvetica, sans-serif;
 }
 
+.seashell-decoration {
+  display: block;
+  object-fit: contain;
+  filter: saturate(0.78);
+}
+
 @keyframes ocean-shimmer {
   0%, 100% { opacity: 0.28; background-position: 0% 50%; }
   50% { opacity: 0.98; background-position: 100% 50%; }

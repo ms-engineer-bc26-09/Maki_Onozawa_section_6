@@ -117,8 +117,14 @@ useEffect(() => {
       </header>
 
       {/* Hero */}
-      <section className="max-w-7xl mx-auto px-5 pt-10 pb-20">
-        <div className="grid md:grid-cols-5 gap-2 overflow-hidden rounded-3xl">
+      <section className="relative isolate px-5 pt-10 pb-20">
+        <div aria-hidden="true" className="pointer-events-none absolute inset-0 z-0 hidden 2xl:block">
+          <img src="/shell-scallop.png" alt="" className="seashell-decoration absolute left-[calc(50%_-_760px)] top-[24%] h-20 w-20 -rotate-12 opacity-35" />
+          <img src="/shell-spiral.png" alt="" className="seashell-decoration absolute left-[calc(50%_-_760px)] top-[62%] h-16 w-16 rotate-12 opacity-35" />
+          <img src="/shell-conch.png" alt="" className="seashell-decoration absolute right-[calc(50%_-_760px)] top-[34%] h-20 w-20 rotate-6 opacity-30" />
+          <img src="/shell-sand-dollar.png" alt="" className="seashell-decoration absolute right-[calc(50%_-_760px)] top-[68%] h-16 w-16 -rotate-6 opacity-30" />
+        </div>
+        <div className="relative z-10 mx-auto grid max-w-7xl md:grid-cols-5 gap-2 overflow-hidden rounded-3xl">
 
           <div
   className="md:col-span-3 min-h-[570px] bg-cover bg-center relative flex items-end overflow-hidden"
@@ -198,7 +204,14 @@ useEffect(() => {
             tabIndex={isProfileFlipped ? -1 : 0}
             className="relative [grid-area:1/1] flex w-full flex-col items-center justify-center overflow-hidden bg-[#faf7f1] px-6 py-24 text-left [backface-visibility:hidden]"
           >
-            <div className="mx-auto w-full max-w-5xl">
+            <div aria-hidden="true" className="pointer-events-none absolute inset-0 z-0 hidden md:block">
+              <img src="/shell-scallop.png" alt="" className="seashell-decoration absolute left-[2%] top-[42%] h-40 w-40 -rotate-12 opacity-35" />
+              <img src="/shell-spiral.png" alt="" className="seashell-decoration absolute right-[3%] top-[59%] h-32 w-32 rotate-12 opacity-40" />
+              <img src="/shell-conch.png" alt="" className="seashell-decoration absolute bottom-[7%] left-[9%] h-40 w-40 rotate-6 opacity-30" />
+              <img src="/shell-spiral.png" alt="" className="seashell-decoration absolute left-[17%] top-[18%] h-24 w-24 -rotate-6 opacity-30" />
+              <img src="/shell-sand-dollar.png" alt="" className="seashell-decoration absolute right-[16%] top-[21%] h-24 w-24 rotate-6 opacity-25" />
+            </div>
+            <div className="relative z-10 mx-auto w-full max-w-5xl">
               <p className="text-center text-xs tracking-[0.4em] text-[#D99A8B]">
                 ABOUT ME
               </p>
@@ -273,6 +286,13 @@ useEffect(() => {
               <path fill="none" stroke="#8fc6be" strokeOpacity="0.4" strokeWidth="2" d="M0 44 C140 -6 210 71 350 51 S540 -9 690 35 S870 79 1015 47 S1210 1 1340 37 S1400 51 1440 29" />
             </svg>
 
+            <div aria-hidden="true" className="pointer-events-none absolute inset-0 z-[1] hidden md:block">
+              <img src="/shell-sand-dollar.png" alt="" className="seashell-decoration absolute right-[8%] top-[44%] h-40 w-40 -rotate-12 opacity-25" />
+              <img src="/shell-scallop.png" alt="" className="seashell-decoration absolute bottom-[9%] right-[28%] h-32 w-32 rotate-6 opacity-20" />
+              <img src="/shell-spiral.png" alt="" className="seashell-decoration absolute left-[11%] top-[40%] h-24 w-24 rotate-12 opacity-30" />
+              <img src="/shell-conch.png" alt="" className="seashell-decoration absolute bottom-[27%] right-[5%] h-28 w-28 -rotate-6 opacity-25" />
+            </div>
+
             <div className="relative z-10 mx-auto max-w-5xl">
               <p className="text-center text-xs tracking-[0.4em] text-[#bd8d83]">MY CREATIONS</p>
               <h2 className="mt-3 text-center font-serif text-4xl text-[#285B63]">Works</h2>
@@ -313,6 +333,12 @@ useEffect(() => {
       </section>
       {/* Skills */}
       <section id="skills" className="relative isolate overflow-hidden bg-[#faf7f1] px-6 pt-20 pb-16">
+        <div aria-hidden="true" className="pointer-events-none absolute inset-0 z-0 hidden md:block">
+          <img src="/shell-spiral.png" alt="" className="seashell-decoration absolute left-[3%] top-[48%] h-32 w-32 -rotate-12 opacity-28" />
+          <img src="/shell-sand-dollar.png" alt="" className="seashell-decoration absolute right-[3%] top-[50%] h-36 w-36 rotate-12 opacity-26" />
+          <img src="/shell-scallop.png" alt="" className="seashell-decoration absolute left-[17%] top-[22%] h-24 w-24 rotate-6 opacity-28" />
+          <img src="/shell-conch.png" alt="" className="seashell-decoration absolute right-[17%] top-[20%] h-24 w-24 -rotate-6 opacity-28" />
+        </div>
         <svg
           aria-hidden="true"
           viewBox="0 0 1440 96"
