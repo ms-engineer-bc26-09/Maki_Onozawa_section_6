@@ -61,8 +61,8 @@ const handlePasswordReset = async () => {
     throw new Error("セッションの作成に失敗しました。");
   }
 
-  // 管理画面へ移動
-  router.push("/admin");
+  // 管理画面へ移動（Cookieを確実に反映するため再読み込み）
+  window.location.href = "/admin";
 
 
     } catch (err) {

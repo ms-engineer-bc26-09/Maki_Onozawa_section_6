@@ -2,6 +2,8 @@
 
 import { useState, useEffect } from "react";
 import emailjs from "@emailjs/browser";
+import { API_BASE_URL } from "@/lib/api";
+import PortfolioChat from "./PortfolioChat";
 
 type Work = {
   id: number;
@@ -17,18 +19,19 @@ export default function Home() {
     name: string;
     title: string;
     bio: string;
-    email: string;
+    has_image: boolean;
   } | null>(null);
 
 
 const [works, setWorks] = useState<Work[]>([]);
+const [skills, setSkills] = useState<{ id: number; name: string; category: string | null }[]>([]);
 
 
   useEffect(() => {
     const fetchProfile = async () => {
       try {
         const response = await fetch(
-          "http://127.0.0.1:8001/profile"
+          `${API_BASE_URL}/profile`
         );
 
         if (!response.ok) {
@@ -50,7 +53,7 @@ useEffect(() => {
   const fetchWorks = async () => {
     try {
       const response = await fetch(
-        "http://127.0.0.1:8001/works"
+        `${API_BASE_URL}/works`
       );
 
       if (!response.ok) {
@@ -69,6 +72,19 @@ useEffect(() => {
 }, []);
 
 
+
+useEffect(() => {
+  const fetchSkills = async () => {
+    try {
+      const response = await fetch(`${API_BASE_URL}/skills`);
+      if (!response.ok) throw new Error("スキル一覧の取得に失敗しました");
+      setSkills(await response.json());
+    } catch (error) {
+      console.error("Skills API Error:", error);
+    }
+  };
+  fetchSkills();
+}, []);
 
    const [isContactOpen, setIsContactOpen] = useState(false);
    const [isSent, setIsSent] = useState(false);
@@ -181,13 +197,16 @@ useEffect(() => {
           <div className="flex flex-col md:flex-row items-center gap-12">
             <div className="w-52 h-52 shrink-0 rounded-full bg-cover bg-center border-8 border-white shadow-lg"
   style={{
-    backgroundImage: 'url("/profile-photo.png")',
+  backgroundImage: profile?.has_image
+    ? `url("${API_BASE_URL}/profile/image")`
+    : 'url("/profile-photo.png")',
     
   }}
 />
 <h3 className="font-serif text-2xl mb-5 text-[#285B63]">
-  {profile ? `Hello, I'm ${profile.title}.` : "Hello, I'm a Web Developer."}
+  {profile ? `Hello, I'm ${profile.name}.` : "Hello, I'm a Web Developer."}
 </h3>
+            {profile?.title && <p className="-mt-10 text-sm text-[#718487]">{profile.title}</p>}
           
             <div>
               
@@ -230,7 +249,7 @@ useEffect(() => {
 <div className="h-56 rounded-2xl overflow-hidden bg-cover bg-center">
   {work.has_image ? (
     <img
-      src={`http://127.0.0.1:8001/works/${work.id}/image`}
+      src={`${API_BASE_URL}/works/${work.id}/image`}
       alt={work.title}
       className="w-full h-full object-cover"
     />
@@ -281,11 +300,17 @@ useEffect(() => {
           Skills
         </h2>
         <div className="max-w-3xl mx-auto flex flex-wrap justify-center gap-4">
-          {["HTML", "CSS", "JavaScript", "TypeScript", "Next.js", "Python", "FastAPI", "Git"].map((skill) => (
-            <span key={skill} className="px-7 py-4 bg-white border border-[#d3e2dc] rounded-full shadow-sm text-sm">
-              {skill}
-            </span>
-          ))}
+{skills.length > 0
+            ? skills.map((skill) => (
+                <span key={skill.id} className="px-7 py-4 bg-white border border-[#d3e2dc] rounded-full shadow-sm text-sm">
+                  {skill.name}
+                </span>
+              ))
+            : ["HTML", "CSS", "JavaScript", "TypeScript", "Next.js", "Python", "FastAPI", "Git"].map((skill) => (
+                <span key={skill} className="px-7 py-4 bg-white border border-[#d3e2dc] rounded-full shadow-sm text-sm">
+                  {skill}
+                </span>
+              ))}
         </div>
       </section>
 
@@ -406,6 +431,7 @@ onSubmit={(e) => {
   </div>
 )}
 
+      <PortfolioChat />
       {/* Footer */}
       <footer className="bg-[#49676a] text-white text-center py-8">
         <p className="font-serif tracking-[0.3em]">PORTFOLIO</p>
