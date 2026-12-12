@@ -50,13 +50,13 @@ export default function PortfolioChat() {
 
       setMessages((current) => [
         ...current,
-        { role: "assistant", content: data.answer },
+        { role: "assistant" as const, content: data.answer },
       ].slice(-12));
     } catch (error) {
       setMessages((current) => [
         ...current,
         {
-          role: "assistant",
+          role: "assistant" as const,
           content: error instanceof Error
             ? error.message
             : "回答を取得できませんでした。",
