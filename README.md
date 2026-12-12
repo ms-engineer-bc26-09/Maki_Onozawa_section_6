@@ -6,7 +6,7 @@ Next.js、FastAPI、PostgreSQL、Firebase Authentication、Mastra を使った�
 
 - `client/`: Next.js アプリ。ポートフォリオ、問い合わせフォーム、管理画面、Mastraチャットを提供します。
 - `backend/`: FastAPI。プロフィール、実績、スキル、画像、Firebase IDトークンを扱います。
-- PostgreSQLとRedis: Docker Composeで起動します。公開プロフィール・実績・スキルの一覧をRedisに最大60秒キャッシュし、管理画面から更新した際に関連キャッシュを破棄します。プロフィール画像と実績画像はPostgreSQLに保存します。
+- PostgreSQL: Docker Composeで起動し、プロフィール、実績、スキル、画像を保存します。
 
 ## 初回設定
 

@@ -5,4 +5,3 @@ python-dotenv==1.2.4
 firebase-admin==7.8.0
 python-multipart==0.0.34
 psycopg[binary]==3.3.9
-redis==8.2.0

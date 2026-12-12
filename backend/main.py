@@ -1,6 +1,5 @@
 import os
 from database import engine, Base, SessionLocal
-from cache import cache_json, invalidate_cache
 from models import Profile, Work, Skill, ContactMessage
 from fastapi import FastAPI, HTTPException, UploadFile, File, Form
 from fastapi.middleware.cors import CORSMiddleware
@@ -114,7 +113,6 @@ def db_health():
 
 # スキル一覧取得
 @app.get("/skills")
-@cache_json("portfolio:skills")
 def get_skills():
     db = SessionLocal()
     try:
@@ -153,7 +151,6 @@ def create_skill(
 
         db.add(new_skill)
         db.commit()
-        invalidate_cache("portfolio:skills")
         db.refresh(new_skill)
 
         return {
@@ -179,7 +176,6 @@ def update_skill(
         skill.name = skill_data.name
         skill.category = skill_data.category
         db.commit()
-        invalidate_cache("portfolio:skills")
         db.refresh(skill)
         return {"id": skill.id, "name": skill.name, "category": skill.category}
     finally:
@@ -198,13 +194,11 @@ def delete_skill(
             raise HTTPException(status_code=404, detail="Skill not found")
         db.delete(skill)
         db.commit()
-        invalidate_cache("portfolio:skills")
         return {"message": "Skill deleted"}
     finally:
         db.close()
 # プロフィール取得
 @app.get("/profile")
-@cache_json("portfolio:profile")
 def get_profile():
     db = SessionLocal()
     try:
@@ -278,7 +272,6 @@ def update_profile(
         profile.bio = profile_data.bio
         profile.email = profile_data.email
         db.commit()
-        invalidate_cache("portfolio:profile")
         db.refresh(profile)
         return {
             "id": profile.id,
@@ -311,7 +304,6 @@ async def update_profile_image(
         profile.image_data = image_data
         profile.image_content_type = image.content_type
         db.commit()
-        invalidate_cache("portfolio:profile")
         return {"message": "プロフィール画像を更新しました"}
     finally:
         db.close()
@@ -332,7 +324,6 @@ def create_profile(
 
         db.add(new_profile)
         db.commit()
-        invalidate_cache("portfolio:profile")
         db.refresh(new_profile)
 
         return {
@@ -348,7 +339,6 @@ def create_profile(
 
 # 制作実績一覧取得
 @app.get("/works")
-@cache_json("portfolio:works")
 def get_works():
     db = SessionLocal()
     try:
@@ -409,7 +399,6 @@ async def create_work(
 
         db.add(new_work)
         db.commit()
-        invalidate_cache("portfolio:works")
         db.refresh(new_work)
 
         return {
@@ -437,7 +426,6 @@ def update_work(
         work.title = work_data.title
         work.description = work_data.description
         db.commit()
-        invalidate_cache("portfolio:works")
         db.refresh(work)
         return {"id": work.id, "title": work.title, "description": work.description}
     finally:
@@ -456,7 +444,6 @@ def delete_work(
             raise HTTPException(status_code=404, detail="Work not found")
         db.delete(work)
         db.commit()
-        invalidate_cache("portfolio:works")
         return {"message": "Work deleted"}
     finally:
         db.close()
@@ -531,7 +518,6 @@ async def update_work_image(
         work_item.image_content_type = image.content_type
 
         db.commit()
-        invalidate_cache("portfolio:works")
         db.refresh(work_item)
 
         return {
