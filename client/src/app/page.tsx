@@ -195,8 +195,18 @@ useEffect(() => {
             Profile
           </h2>
 
-          <div className="rounded-[2rem] border border-[#eadfd5] bg-white/75 p-6 shadow-[0_20px_50px_rgba(40,91,99,0.08)] md:p-12">
-            <div className="grid items-center gap-9 md:grid-cols-[240px_minmax(0,1fr)] md:gap-14">
+          <div className="relative isolate overflow-hidden rounded-[2rem] border border-[#c9e0dc] bg-gradient-to-br from-white via-[#f5fbfa] to-[#e8f4f1] p-6 shadow-[0_20px_50px_rgba(40,91,99,0.08)] md:p-12">
+            <svg
+              aria-hidden="true"
+              viewBox="0 0 1440 160"
+              preserveAspectRatio="none"
+              className="pointer-events-none absolute inset-x-0 bottom-0 h-24 w-full opacity-25 md:h-32"
+            >
+              <path fill="#b9ded8" d="M0 78C180 40 300 112 490 86S790 28 980 75s300 54 460 6v79H0z" />
+              <path fill="#8fc6be" d="M0 108c170-36 310 20 500 4s290-47 470-8 310 56 470 12v50H0z" />
+            </svg>
+
+            <div className="relative z-10 grid items-center gap-9 md:grid-cols-[240px_minmax(0,1fr)] md:gap-14">
               <div
                 className="mx-auto h-52 w-52 shrink-0 rounded-full border-[8px] border-white bg-cover bg-center shadow-xl ring-1 ring-[#eadfd5]"
                 style={{
@@ -207,8 +217,8 @@ useEffect(() => {
               />
 
               <div className="text-center md:text-left">
-                <div className="inline-flex items-center gap-2 rounded-full bg-[#f2e9e1] px-4 py-2 text-xs font-medium tracking-[0.16em] text-[#49676a]">
-                  <span aria-hidden="true" className="h-2 w-2 rounded-full bg-[#d99a8b]" />
+                <div className="inline-flex items-center gap-2 rounded-full bg-[#e4f1ef] px-4 py-2 text-xs font-medium tracking-[0.16em] text-[#3f7775]">
+                  <span aria-hidden="true" className="h-2 w-2 rounded-full bg-[#5b9d97]" />
                   <span>{profile?.title ?? "Web Engineer"}</span>
                 </div>
 
@@ -221,8 +231,8 @@ useEffect(() => {
                   </span>
                 </h3>
 
-                <div className="mt-7 border-t border-[#eadfd5] pt-5">
-                  <p className="text-[0.68rem] font-semibold uppercase tracking-[0.25em] text-[#bd8d83]">
+                <div className="mt-7 border-t border-[#c9e0dc] pt-5">
+                  <p className="text-[0.68rem] font-semibold uppercase tracking-[0.25em] text-[#4f8f8a]">
                     CURRENTLY LEARNING
                   </p>
                   <p className="mt-2 max-w-xl text-sm leading-8 text-[#718487]">
