@@ -253,7 +253,9 @@ useEffect(() => {
           className="pointer-events-none absolute inset-x-0 top-0 h-16 w-full md:h-24"
         >
           <path fill="#faf7f1" d="M0 0h1440v38c-110 22-180 28-290 10s-180-20-290 2-210 22-320-2-210-20-330 2S60 62 0 42z" />
-          <path fill="none" stroke="#ffffff" strokeOpacity="0.8" strokeWidth="3" d="M0 42c60 20 120 26 210 8s210-26 330-2 210 24 320 2 180-20 290-2 180 12 290-10" />
+          <path fill="none" stroke="#ffffff" strokeOpacity="0.38" strokeWidth="12" strokeLinecap="round" d="M0 42c60 20 120 26 210 8s210-26 330-2 210 24 320 2 180-20 290-2 180 12 290-10" />
+          <path fill="none" stroke="#ffffff" strokeOpacity="0.9" strokeWidth="3" strokeLinecap="round" d="M0 42c60 20 120 26 210 8s210-26 330-2 210 24 320 2 180-20 290-2 180 12 290-10" />
+          <path fill="none" stroke="#ffffff" strokeOpacity="0.88" strokeWidth="2.5" strokeLinecap="round" strokeDasharray="2 9" d="M0 42c60 20 120 26 210 8s210-26 330-2 210 24 320 2 180-20 290-2 180 12 290-10" />
           <path fill="none" stroke="#8fc6be" strokeOpacity="0.3" strokeWidth="2" d="M0 50c70 18 130 20 220 2s200-20 320 2 220 22 330 0 180-16 280 2 180 8 290-8" />
         </svg>
         <div className="relative z-10 mx-auto max-w-5xl">
