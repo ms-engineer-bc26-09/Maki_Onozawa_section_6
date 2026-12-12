@@ -50,16 +50,15 @@ export default function PortfolioChat() {
 
       setMessages((current) => [
         ...current,
-        { role: "assistant", content: data.answer },
+        { role: "assistant" as const, content: data.answer },
       ].slice(-12));
     } catch (error) {
+      console.error("Portfolio chat request failed:", error);
       setMessages((current) => [
         ...current,
         {
-          role: "assistant",
-          content: error instanceof Error
-            ? error.message
-            : "回答を取得できませんでした。",
+          role: "assistant" as const,
+          content: "回答を取得できませんでした。時間をおいてもう一度お試しください。",
         },
       ].slice(-12));
     } finally {
