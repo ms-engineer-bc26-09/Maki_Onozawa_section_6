@@ -204,7 +204,7 @@ useEffect(() => {
   }}
 />
 <h3 className="font-serif text-2xl mb-5 text-[#285B63]">
-  {profile ? `Hello, I'm ${profile.name}.` : "Hello, I'm a Web Developer."}
+  <>Hello,<br />I&apos;m {profile?.name ?? "a Web Developer"}.</>
 </h3>
             {profile?.title && <p className="-mt-10 text-sm text-[#718487]">{profile.title}</p>}
           
