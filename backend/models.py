@@ -15,6 +15,7 @@ class Profile(Base):
     bio = Column(Text)
     email = Column(String(255))
     image_data = Column(LargeBinary)
+    image_content_type = Column(String(100))
 
 
 # 制作実績
