@@ -36,8 +36,8 @@ body {
 }
 
 @keyframes sparkle-twinkle {
-  0%, 100% { opacity: 0.2; filter: brightness(1); transform: translateY(0) scale(0.98); }
-  50% { opacity: 0.78; filter: brightness(1.5); transform: translateY(-1px) scale(1.03); }
+  0%, 100% { opacity: 0.22; filter: brightness(1); }
+  50% { opacity: 0.68; filter: brightness(1.28); }
 }
 
 @keyframes foam-breathe {
@@ -47,6 +47,10 @@ body {
 
 @keyframes foam-flow {
   to { stroke-dashoffset: -44; }
+}
+
+.soft-seaside-tone {
+  filter: brightness(0.98) saturate(0.92) contrast(1.02);
 }
 
 .hero-ocean-surface {

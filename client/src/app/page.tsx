@@ -128,7 +128,7 @@ useEffect(() => {
   className="absolute inset-0 bg-cover bg-center"
   style={{
     backgroundImage: 'url("/my-photo.png")',
-    filter: "brightness(1.30) saturate(1.25) contrast(1.08) sepia(0.03)"
+    filter: "brightness(1.12) saturate(1.08) contrast(1.03) sepia(0.04)"
   }}
 />
 
@@ -155,7 +155,7 @@ useEffect(() => {
 
           <div className="md:col-span-2 grid grid-rows-2 gap-2">
             <div
-              className="hero-ocean-surface min-h-[280px] bg-cover bg-center"
+              className="hero-ocean-surface soft-seaside-tone min-h-[280px] bg-cover bg-center"
               style={{
                 backgroundImage: 'url("/portfolio-top.png")',
                 backgroundSize: "cover",
@@ -164,7 +164,7 @@ useEffect(() => {
 }}
             />
             <div
-              className="ocean-glimmer min-h-[280px] bg-cover bg-center relative flex items-center justify-center"
+              className="ocean-glimmer soft-seaside-tone min-h-[280px] bg-cover bg-center relative flex items-center justify-center"
               style={{
                 backgroundImage:
                   "url(https://images.unsplash.com/photo-1723131208076-c92b4974b476?auto=format&fit=crop&w=1000&q=85)"
