@@ -2,13 +2,17 @@ import { initializeApp, getApps } from "firebase/app";
 import { getAuth } from "firebase/auth";
 
 const firebaseConfig = {
-  apiKey: "AIzaSyAfZ2g1DiGIkyMWvvyS_1-sAA7OBCMIS9A",
-  authDomain: "maki-portfolio.firebaseapp.com",
-  projectId: "maki-portfolio",
-  storageBucket: "maki-portfolio.firebasestorage.app",
-  messagingSenderId: "10836661652889",
-  appId: "1:10836661652889:web:84ecf837f08309bc23b908",
+  apiKey: process.env.NEXT_PUBLIC_FIREBASE_API_KEY ?? "",
+  authDomain: process.env.NEXT_PUBLIC_FIREBASE_AUTH_DOMAIN ?? "",
+  projectId: process.env.NEXT_PUBLIC_FIREBASE_PROJECT_ID ?? "",
+  storageBucket: process.env.NEXT_PUBLIC_FIREBASE_STORAGE_BUCKET ?? "",
+  messagingSenderId: process.env.NEXT_PUBLIC_FIREBASE_MESSAGING_SENDER_ID ?? "",
+  appId: process.env.NEXT_PUBLIC_FIREBASE_APP_ID ?? "",
 };
+
+if (Object.values(firebaseConfig).some((value) => !value)) {
+  throw new Error("Firebase client configuration is missing. Check client/.env.local.");
+}
 
 const app = getApps().length === 0
   ? initializeApp(firebaseConfig)
