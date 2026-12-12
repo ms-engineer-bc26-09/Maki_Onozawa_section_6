@@ -329,7 +329,20 @@ useEffect(() => {
 
 
       {/* Skills */}
-      <section id="skills" className="py-24 px-6">
+      <section id="skills" className="relative isolate overflow-hidden bg-[#faf7f1] px-6 py-24">
+        <svg
+          aria-hidden="true"
+          viewBox="0 0 1440 96"
+          preserveAspectRatio="none"
+          className="pointer-events-none absolute inset-x-0 top-0 h-16 w-full md:h-24"
+        >
+          <path fill="#f2e9e1" d="M0 24 C70 28 110 36 200 31 S340 38 430 50 S560 70 680 58 S830 48 940 63 S1060 86 1180 78 S1360 70 1440 80 L1440 0 H0 Z" />
+          <path fill="none" stroke="#ffffff" strokeOpacity="0.38" strokeWidth="12" strokeLinecap="round" d="M0 24 C70 28 110 36 200 31 S340 38 430 50 S560 70 680 58 S830 48 940 63 S1060 86 1180 78 S1360 70 1440 80" />
+          <path fill="none" stroke="#ffffff" strokeOpacity="0.9" strokeWidth="3" strokeLinecap="round" d="M0 24 C70 28 110 36 200 31 S340 38 430 50 S560 70 680 58 S830 48 940 63 S1060 86 1180 78 S1360 70 1440 80" />
+          <path fill="none" stroke="#ffffff" strokeOpacity="0.88" strokeWidth="2.5" strokeLinecap="round" strokeDasharray="2 9" d="M0 24 C70 28 110 36 200 31 S340 38 430 50 S560 70 680 58 S830 48 940 63 S1060 86 1180 78 S1360 70 1440 80" />
+          <path fill="none" stroke="#8fc6be" strokeOpacity="0.3" strokeWidth="2" d="M0 34 C70 38 120 44 220 40 S390 49 500 60 S650 78 760 68 S900 59 1010 72 S1210 89 1320 82 S1400 78 1440 80" />
+        </svg>
+        <div className="relative z-10">
         <p className="text-center text-xs tracking-[0.4em] text-[#bd8d83]">
           MY SKILLS
         </p>
@@ -348,6 +361,7 @@ useEffect(() => {
                   {skill}
                 </span>
               ))}
+        </div>
         </div>
       </section>
 
