@@ -1,7 +1,6 @@
 import { API_BASE_URL } from "@/lib/api";
 import { portfolioGuide } from "@/lib/portfolio-agent";
 
-export const runtime = "nodejs";
 
 type ChatMessage = {
   role: "user" | "assistant";
