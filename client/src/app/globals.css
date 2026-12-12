@@ -27,17 +27,26 @@ body {
 
 @keyframes ocean-drift {
   0% { transform: scale(1.02) translate3d(0, 0, 0); }
-  100% { transform: scale(1.08) translate3d(-0.6%, 0.35%, 0); }
+  100% { transform: scale(1.13) translate3d(-1.2%, 0.7%, 0); }
 }
 
 @keyframes ocean-shimmer {
-  0%, 100% { opacity: 0.08; background-position: 0% 50%; }
-  50% { opacity: 0.34; background-position: 100% 50%; }
+  0%, 100% { opacity: 0.2; background-position: 0% 50%; }
+  50% { opacity: 0.72; background-position: 100% 50%; }
+}
+
+@keyframes ocean-sweep {
+  0% { transform: translateX(-10%) rotate(15deg); }
+  100% { transform: translateX(380%) rotate(15deg); }
 }
 
 @keyframes foam-breathe {
-  0%, 100% { opacity: 0.28; }
-  50% { opacity: 0.62; }
+  0%, 100% { opacity: 0.4; }
+  50% { opacity: 1; }
+}
+
+@keyframes foam-flow {
+  to { stroke-dashoffset: -44; }
 }
 
 @keyframes gentle-float {
@@ -46,7 +55,7 @@ body {
 }
 
 .ocean-photo-drift {
-  animation: ocean-drift 28s ease-in-out infinite alternate;
+  animation: ocean-drift 14s ease-in-out infinite alternate;
   will-change: transform;
 }
 
@@ -62,15 +71,35 @@ body {
   content: "";
   pointer-events: none;
   background:
-    radial-gradient(ellipse at 65% 38%, rgb(255 255 255 / 48%), transparent 28%),
-    linear-gradient(115deg, transparent 36%, rgb(255 255 255 / 20%) 49%, transparent 62%);
+    radial-gradient(ellipse at 65% 38%, rgb(255 255 255 / 78%), transparent 30%),
+    linear-gradient(115deg, transparent 30%, rgb(255 255 255 / 42%) 49%, transparent 68%);
   background-size: 180% 180%;
   mix-blend-mode: screen;
-  animation: ocean-shimmer 9s ease-in-out infinite;
+  animation: ocean-shimmer 5.5s ease-in-out infinite;
+}
+
+.ocean-glimmer::after {
+  position: absolute;
+  z-index: 1;
+  top: -25%;
+  bottom: -25%;
+  left: -45%;
+  width: 38%;
+  content: "";
+  pointer-events: none;
+  background: linear-gradient(90deg, transparent, rgb(255 255 255 / 66%), rgb(255 255 255 / 18%), transparent);
+  filter: blur(7px);
+  mix-blend-mode: screen;
+  animation: ocean-sweep 5.5s ease-in-out infinite;
 }
 
 .foam-glow {
-  animation: foam-breathe 8s ease-in-out infinite;
+  filter: drop-shadow(0 0 4px rgb(255 255 255 / 70%));
+  animation: foam-breathe 3.8s ease-in-out infinite;
+}
+
+.foam-flow {
+  animation: foam-flow 12s linear infinite;
 }
 
 .gentle-float {
@@ -80,7 +109,9 @@ body {
 @media (prefers-reduced-motion: reduce) {
   .ocean-photo-drift,
   .ocean-glimmer::before,
+  .ocean-glimmer::after,
   .foam-glow,
+  .foam-flow,
   .gentle-float {
     animation: none !important;
     will-change: auto;
