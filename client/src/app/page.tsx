@@ -125,7 +125,7 @@ useEffect(() => {
 >
   
 <div
-  className="absolute inset-0 bg-cover bg-center ocean-photo-drift"
+  className="absolute inset-0 bg-cover bg-center"
   style={{
     backgroundImage: 'url("/my-photo.png")',
     filter: "brightness(1.30) saturate(1.25) contrast(1.08) sepia(0.03)"
@@ -155,7 +155,7 @@ useEffect(() => {
 
           <div className="md:col-span-2 grid grid-rows-2 gap-2">
             <div
-              className="min-h-[280px] bg-cover bg-center"
+              className="hero-ocean-surface min-h-[280px] bg-cover bg-center"
               style={{
                 backgroundImage: 'url("/portfolio-top.png")',
                 backgroundSize: "cover",
@@ -219,7 +219,7 @@ useEffect(() => {
 
                 <div className="relative z-10 grid items-center gap-9 md:grid-cols-[240px_minmax(0,1fr)] md:gap-14">
                   <div
-                    className="gentle-float mx-auto h-52 w-52 shrink-0 rounded-full border-[8px] border-white bg-cover bg-center shadow-xl ring-1 ring-[#eadfd5]"
+                    className="mx-auto h-52 w-52 shrink-0 rounded-full border-[8px] border-white bg-cover bg-center shadow-xl ring-1 ring-[#eadfd5]"
                     style={{
                       backgroundImage: profile?.has_image
                         ? 'url("' + API_BASE_URL + '/profile/image")'
